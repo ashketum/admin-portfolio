@@ -1,0 +1,21 @@
+.admin-logout {
+    position: fixed;
+    top: 18px;
+    right: 22px;
+    z-index: 1200;
+    padding: 9px 15px;
+    border: 1px solid rgba(228, 189, 54, .35);
+    border-radius: 8px;
+    background: #1b1b1b;
+    color: #e4bd36;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: .2s
+}
+
+.admin-logout:hover {
+    background: #e4bd36;
+    color: #111;
+    transform: translateY(-2px)
+}

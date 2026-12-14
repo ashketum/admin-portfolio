@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
+    />
+    <title>Admin Login | Portfolio</title>
+
+    <style>
+      :root {
+        --bg: #050505;
+        --card: #0d0d0d;
+        --card-light: #111111;
+
+        --gold: #d4af37;
+        --gold-light: #f5d76e;
+        --gold-dark: #a88924;
+
+        --white: #ffffff;
+        --text: #e8e8e8;
+        --muted: #888888;
+
+        --border: rgba(212, 175, 55, 0.25);
+        --input: #080808;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        min-height: 100vh;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        background:
+          radial-gradient(
+            circle at 50% 40%,
+            rgba(212, 175, 55, 0.07),
+            transparent 55%
+          ),
+          var(--bg);
+
+        color: var(--text);
+
+        font-family: "Segoe UI", Arial, sans-serif;
+
+        overflow: hidden;
+      }
+
+      /* Background Decoration */
+
+      body::before {
+        content: "";
+
+        position: fixed;
+
+        width: 500px;
+        height: 500px;
+
+        border: 1px solid rgba(212, 175, 55, 0.06);
+
+        border-radius: 50%;
+
+        top: -250px;
+        right: -150px;
+
+        pointer-events: none;
+      }
+
+      body::after {
+        content: "";
+
+        position: fixed;
+
+        width: 400px;
+        height: 400px;
+
+        border: 1px solid rgba(212, 175, 55, 0.04);
+
+        border-radius: 50%;
+
+        bottom: -250px;
+        left: -150px;
+
+        pointer-events: none;
+      }
+
+      /* Main Container */
+
+      .login-container {
+        width: 100%;
+        max-width: 420px;
+
+        padding: 20px;
+
+        animation: fadeIn 0.7s ease;
+      }
+
+      /* Login Card */
+
+      .login-card {
+        position: relative;
+
+        padding: 42px 36px;
+
+        background: linear-gradient(145deg, #121212, #080808);
+
+        border: 1px solid var(--border);
+
+        border-radius: 18px;
+
+        box-shadow:
+          0 20px 60px rgba(0, 0, 0, 0.6),
+          0 0 40px rgba(212, 175, 55, 0.03);
+
+        overflow: hidden;
+      }
+
+      /* Gold Top Border */
+
+      .login-card::before {
+        content: "";
+
+        position: absolute;
+
+        top: 0;
+        left: 0;
+
+        width: 100%;
+        height: 2px;
+
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--gold),
+          transparent
+        );
+      }
+
+      /* Logo */
+
+      .logo {
+        width: 52px;
+        height: 52px;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        margin-bottom: 24px;
+
+        border: 1px solid var(--gold);
+
+        border-radius: 14px;
+
+        color: var(--gold-light);
+
+        font-size: 22px;
+        font-weight: 700;
+
+        background: rgba(212, 175, 55, 0.06);
+
+        box-shadow: 0 0 20px rgba(212, 175, 55, 0.08);
+      }
+
+      /* Heading */
+
+      .login-card h1 {
+        font-size: 28px;
+
+        font-weight: 700;
+
+        letter-spacing: -0.8px;
+
+        color: var(--white);
+
+        margin-bottom: 10px;
+      }
+
+      .subtitle {
+        color: var(--muted);
+
+        font-size: 14px;
+
+        line-height: 1.6;
+
+        margin-bottom: 32px;
+      }
+
+      /* Form */
+
+      .form-group {
+        margin-bottom: 22px;
+      }
+
+      .form-group label {
+        display: block;
+
+        margin-bottom: 9px;
+
+        color: #d5d5d5;
+
+        font-size: 13px;
+
+        font-weight: 600;
+
+        letter-spacing: 0.3px;
+      }
+
+      /* Inputs */
+
+      .form-group input {
+        width: 100%;
+
+        padding: 14px 15px;
+
+        background: var(--input);
+
+        color: var(--white);
+
+        border: 1px solid #292929;
+
+        border-radius: 9px;
+
+        outline: none;
+
+        font-size: 14px;
+
+        transition:
+          border-color 0.25s ease,
+          box-shadow 0.25s ease,
+          background 0.25s ease;
+      }
+
+      .form-group input::placeholder {
+        color: #555555;
+      }
+
+      .form-group input:focus {
+        border-color: var(--gold);
+
+        background: #0b0b0b;
+
+        box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.08);
+      }
+
+      /* Login Button */
+
+      .login-btn {
+        width: 100%;
+
+        padding: 14px;
+
+        margin-top: 6px;
+
+        border: 1px solid var(--gold);
+
+        border-radius: 9px;
+
+        background: linear-gradient(135deg, var(--gold-light), var(--gold));
+
+        color: #080808;
+
+        font-size: 14px;
+
+        font-weight: 700;
+
+        letter-spacing: 0.3px;
+
+        cursor: pointer;
+
+        transition:
+          transform 0.25s ease,
+          box-shadow 0.25s ease,
+          background 0.25s ease;
+      }
+
+      .login-btn:hover {
+        background: linear-gradient(135deg, #ffe58b, var(--gold-light));
+
+        box-shadow: 0 5px 25px rgba(212, 175, 55, 0.18);
+
+        transform: translateY(-2px);
+      }
+
+      .login-btn:active {
+        transform: translateY(0);
+      }
+
+      .login-btn:disabled {
+        opacity: 0.55;
+
+        cursor: not-allowed;
+
+        transform: none;
+
+        box-shadow: none;
+      }
+
+      /* Error Message */
+
+      .error-message {
+        display: none;
+
+        margin-top: 18px;
+
+        padding: 12px 14px;
+
+        border-radius: 8px;
+
+        background: rgba(220, 50, 50, 0.07);
+
+        border: 1px solid rgba(220, 50, 50, 0.25);
+
+        color: #ff7373;
+
+        font-size: 13px;
+
+        line-height: 1.5;
+      }
+
+      /* Footer */
+
+      .footer {
+        text-align: center;
+
+        margin-top: 25px;
+
+        font-size: 11px;
+
+        color: #555555;
+
+        letter-spacing: 0.4px;
+      }
+
+      .footer span {
+        color: var(--gold-dark);
+      }
+
+      /* Animation */
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+
+          transform: translateY(15px);
+        }
+
+        to {
+          opacity: 1;
+
+          transform: translateY(0);
+        }
+      }
+
+      /* Responsive */
+
+      @media (max-width: 480px) {
+        .login-container {
+          padding: 16px;
+        }
+
+        .login-card {
+          padding: 32px 24px;
+
+          border-radius: 15px;
+        }
+
+        .login-card h1 {
+          font-size: 25px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="login-container">
+      <div class="login-card">
+        <!-- Logo -->
+
+        <div class="logo">
+          <i class="fa-brands fa-rockrms fa-fade"></i>
+        </div>
+
+        <!-- Heading -->
+
+        <h1>Welcome Back.</h1>
+
+        <p class="subtitle">
+          Sign in to manage your portfolio and keep your projects updated.
+        </p>
+
+        <!-- Login Form -->
+
+        <form id="loginForm">
+          <div class="form-group">
+            <label for="username"> Username </label>
+
+            <input
+              type="text"
+              id="username"
+              placeholder="Enter username"
+              autocomplete="username"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="password"> Password </label>
+
+            <input
+              type="password"
+              id="password"
+              placeholder="Enter password"
+              autocomplete="current-password"
+              required
+            />
+          </div>
+
+          <button type="submit" class="login-btn" id="loginBtn">
+            Login to Dashboard
+          </button>
+
+          <div class="error-message" id="errorMessage">
+            Invalid username or password.
+          </div>
+        </form>
+
+        <!-- Footer -->
+
+        <div class="footer">
+          <span>✦</span>
+          &nbsp; Portfolio Admin Panel
+        </div>
+      </div>
+    </div>
+
+    <script src="../../config/api.js"></script>
+    <script>
+
+
+      if (sessionStorage.getItem("adminAuth")) {
+        window.location.replace("admin.html");
+      }
+
+      const loginForm = document.getElementById("loginForm");
+
+      const loginBtn = document.getElementById("loginBtn");
+
+      const errorMessage = document.getElementById("errorMessage");
+
+      loginForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+
+        const username = document.getElementById("username").value;
+
+        const password = document.getElementById("password").value;
+
+        errorMessage.style.display = "none";
+
+        loginBtn.disabled = true;
+
+        loginBtn.textContent = "Logging in...";
+
+        try {
+          const credentials = btoa(`${username}:${password}`);
+
+          const response = await fetch(
+            `${API}/projects`,
+
+            {
+              method: "GET",
+
+              headers: {
+                Authorization: `Basic ${credentials}`,
+              },
+            },
+          );
+
+          if (response.ok) {
+            sessionStorage.setItem("adminAuth", credentials);
+
+            const requested = new URLSearchParams(window.location.search).get("next");
+            const safeNext = requested && /^[a-zA-Z0-9_-]+\\.html([?#].*)?$/.test(requested)
+              ? requested : "admin.html";
+            window.location.href = safeNext;
+          } else {
+            errorMessage.textContent = "Invalid username or password.";
+
+            errorMessage.style.display = "block";
+          }
+        } catch (error) {
+          console.error(error);
+
+          errorMessage.textContent = "Unable to connect to the server.";
+
+          errorMessage.style.display = "block";
+        } finally {
+          loginBtn.disabled = false;
+
+          loginBtn.textContent = "Login to Dashboard";
+
+          loginForm.reset();
+        }
+      });
+    </script>
+  </body>
+</html>

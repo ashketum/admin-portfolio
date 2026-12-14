@@ -1,0 +1,115 @@
+ button {
+        cursor: pointer;
+        text-decoration: none;
+
+        border: none;
+        padding: 10px 16px;
+
+        border-radius: 7px;
+
+        font-size: 13px;
+        font-weight: 600;
+
+        transition: 0.2s;
+      }
+      .modal-overlay {
+        display: none;
+
+        position: fixed;
+        inset: 0;
+
+        background: rgba(0, 0, 0, 0.85);
+
+        justify-content: center;
+        align-items: center;
+
+        padding: 20px;
+
+        z-index: 2000;
+      }
+
+      .modal {
+        background: #151515;
+
+        border: 1px solid #49401e;
+        border-radius: 12px;
+
+        width: 100%;
+        max-width: 500px;
+
+        padding: 27px;
+
+        max-height: 90vh;
+        overflow-y: auto;
+      }
+
+      .modal h2 {
+        color: #e4bd36;
+        margin-bottom: 20px;
+      }
+
+      .modal p {
+        color: #aaa;
+        line-height: 1.6;
+        margin-bottom: 18px;
+      }
+
+      .modal input,
+      .modal textarea {
+        width: 100%;
+
+        padding: 12px;
+        margin-bottom: 14px;
+
+        background: #080808;
+        color: white;
+
+        border: 1px solid #444;
+        border-radius: 6px;
+
+        outline: none;
+      }
+
+      .modal input:focus,
+      .modal textarea:focus {
+        border-color: #e4bd36;
+      }
+
+      .modal textarea {
+        resize: vertical;
+        min-height: 110px;
+      }
+
+      .modal-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        margin-top: 15px;
+      }
+
+      .cancel-btn {
+        background: #333;
+        color: white;
+      }
+
+      .confirm-delete {
+        background: #b52d2d;
+        color: white;
+      }
+
+      .confirm-delete:disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
+      }
+
+      .warning {
+        color: #ff7777 !important;
+        font-size: 13px;
+      }
+
+      .error-message {
+        color: #ff7777;
+        text-align: center;
+        padding: 30px;
+      }
+

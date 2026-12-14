@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+
+    <link rel="stylesheet" href="../styles/pages/update-cert.css" />
+    <link rel="stylesheet" href="../styles/base/admin-auth.css" />
+  </head>
+  <style></style>
+  <body>
+    <a
+      class="admin-logout"
+      href="#"
+      onclick="
+        sessionStorage.removeItem('adminAuth');
+        window.location.replace('../pages/login.html');
+        return false;
+      "
+      >Logout</a
+    >
+    <main>
+      <section class="updateCert" id="updateCert">
+        <h2 style="text-align: center">Certification Details</h2>
+        <form class="inputBox">
+          <ul class="input-1" style="flex-direction: column">
+            <li style="flex: 0.3">
+              <label for="id">
+                <h2>Cert ID</h2>
+              </label>
+              <input type="number" name="id" min="1" id="id" placeholder="1" />
+            </li>
+            <div
+              style="display: flex; gap: 20px; justify-content: space-between"
+            >
+              <li style="flex: 0.7">
+                <label for="name">
+                  <h2>Ceritication Name</h2>
+                </label>
+                <input type="text" name="name" id="name" placeholder="Name" />
+              </li>
+
+              <li style="flex: 0.2">
+                <label for="displayOrder">
+                  <h2>Display Order</h2>
+                </label>
+                <input
+                  type="number"
+                  name="displayOrder"
+                  min="1"
+                  id="displayOrder"
+                  placeholder="1"
+                />
+              </li>
+            </div>
+
+            <li>
+              <label for="certPDF">
+                <h2>Certification PDF</h2>
+              </label>
+              <input
+                type="file"
+                name="certPDF"
+                id="certPDF"
+                accept=".pdf"
+                placeholder="Certification PDF"
+              />
+            </li>
+          </ul>
+          <!-- <button type="submit">Update Cert</button> -->
+
+          <div style="display: flex; justify-content: center; gap: 10px">
+            <button type="submit">Update Certification</button>
+            <button type="button" onclick="window.history.back()">
+              Cancel
+            </button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <div class="loaderBox hide">
+      <h2 style="text-align: center">Please Wait Updating...</h2>
+      <div class="loader"></div>
+    </div>
+
+    <script src="../../config/api.js"></script>
+    <script src="../scripts/shared/admin-auth.js"></script>
+    <script src="../scripts/pages/update-cert.js"></script>
+  </body>
+</html>

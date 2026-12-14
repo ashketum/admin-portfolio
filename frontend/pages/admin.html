@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ADMIN</title>
+
+  <link rel="stylesheet" href="../styles/base/admin.css" />
+  <link rel="stylesheet" href="../styles/base/admin-auth.css" />
+  <link rel="stylesheet" href="../styles/base/loader.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" />
+
+</head>
+
+<body>
+  <header>
+  <nav>
+
+    <!-- Brand -->
+    <h2 id="headerText">
+      <span class="brand-icon"> <i class="fa-brands fa-rockrms"></i> </span>
+      Admin Panel
+    </h2>
+
+
+    <!-- Navigation -->
+    <div class="nav-box">
+
+      <ul>
+
+        <!-- Dashboard -->
+        <a href="#home" data-section="home">
+
+          <li class="buttonActive">
+
+            <i class="fa fa-dashboard"></i>
+
+            &nbsp; Dashboard
+
+          </li>
+
+        </a>
+
+
+        <!-- Add Dropdown -->
+        <div class="dropdown">
+
+          <button class="dropbtn">
+
+            <span>
+
+              <i class="fa fa-plus"></i>
+
+              &nbsp; Add
+
+            </span>
+
+            <i class="fa fa-caret-down"></i>
+
+          </button>
+
+
+          <div class="dropdown-content">
+
+            <a href="#addProj" data-section="addProj">
+
+              <li>
+
+                <i class="fa fa-folder"></i>
+
+                &nbsp; Projects
+
+              </li>
+
+            </a>
+
+
+            <a href="#addCert" data-section="addCert">
+
+              <li>
+
+                <i class="fa fa-certificate"></i>
+
+                &nbsp; Certifications
+
+              </li>
+
+            </a>
+
+
+            <a href="#addSkill" data-section="addSkill">
+
+              <li>
+
+                <i class="fa fa-code"></i>
+
+                &nbsp; Skills
+
+              </li>
+
+            </a>
+
+          </div>
+
+        </div>
+
+      </ul>
+
+    </div>
+
+
+    <!-- Logout -->
+    <div class="logout-container">
+
+      <button id="logoutBtn" class="logout-btn">
+
+        <i class="fa fa-sign-out"></i>
+
+        <span>Logout</span>
+
+      </button>
+
+    </div>
+
+
+  </nav>
+
+</header>
+
+  <main>
+    <section  class="home content-section active" id="home">
+      <section class="left">
+
+        <h1>Welcome back, Admin</h1>
+
+        <p>
+          Manage your portfolio content from here. Add projects,
+          certifications and skills, or manage your existing content.
+        </p>
+
+        <div class="btnBox" style="display: flex; gap: 10px;">
+ <button onclick="window.location.href='./project.html'">
+          Manage Projects
+        </button>
+
+         <button onclick="window.location.href='./cert.html'">
+          Manage Certifications
+        </button>
+
+         <button onclick="window.location.href='./skill.html'">
+          Manage Skills
+        </button>
+        </div>
+       
+
+      </section>
+
+      <section class="right"> <span>🤗</span> </section>
+
+    </section>
+
+    <section class="addProj content-section" id="addProj">
+      <h2 style="text-align: center">Project Details</h2>
+      <form class="inputBox">
+        <ul class="input-1">
+          <li>
+            <label for="title">
+              <h2>Project Title</h2>
+            </label>
+            <input type="text" name="title" id="title" placeholder="Title" />
+          </li>
+          <li>
+            <label for="projImg">
+              <h2>Project Thumbnail</h2>
+            </label>
+            <img class="thumbnail"></img>
+            <input type="file" name="projImg" id="projImg" accept="image/**" placeholder="Project Thumbnail" />
+          </li>
+        </ul>
+
+
+        <ul>
+          <li>
+            <label for="desc">
+              <h2>Project Description</h2>
+            </label>
+            <textarea name="desc" id="desc" placeholder="Description"></textarea>
+          </li>
+        </ul>
+
+        <ul>
+          <li>
+            <label for="repoLink">
+              <h2>GitHub Repo Link</h2>
+            </label>
+            <input type="url" name="repoLink" id="repoLink" placeholder="Enter GitHub Repo link" />
+          </li>
+        </ul>
+
+        <ul class="btnInfo">
+
+          <div style="
+                display: flex;
+                flex-direction: column;
+                width: fit-content;
+                gap: 5px;
+                align-items: center;
+              ">
+            <label for="projType">
+              <h4>Project Type</h3>
+            </label>
+            <select name="projType" id="projType">
+              <option value="WEB">WEB</option>
+              <option value="ANDROID">ANDROID</option>
+              <option value="CLI">CLI</option>
+              <option value="BACKEND">Backend</option>
+              <option value="OTHER">Other</option>
+
+            </select>
+          </div>
+
+          <li class="linkBox" style="flex: 0.5;">
+            <label for="Demolink">
+              <h4>Demo Link</h4>
+            </label>
+            <input type="url" name="Demolink" id="Demolink" placeholder="Enter a live link" />
+          </li>
+
+          <li class="apkBox hide " style="flex: 0.5">
+            <label for="apk">
+              <h4>APK Link</h4>
+            </label>
+            <input type="url" name="apk" id="apk" placeholder="Enter the .apk link" />
+          </li>
+        </ul>
+
+        <button type="submit">Add to Projects</button>
+      </form>
+    </section>
+
+    <section class="addCert content-section" id="addCert">
+      <h2 style="text-align: center">Certification Details</h2>
+      <form class="inputBox">
+        <ul class="input-1" style="flex-direction: column;">
+          <div style="display: flex; gap: 20px; justify-content: space-between;">
+            <li style="flex: .7;">
+              <label for="name">
+                <h2>Certication Name</h2>
+              </label>
+              <input type="text" name="name" id="name" placeholder="Name" />
+            </li>
+
+            <li style="flex: .2;">
+              <label for="displayOrder">
+                <h2>Display Order</h2>
+              </label>
+              <input type="number" name="displayOrder" min="1" id="displayOrder" placeholder="1">
+            </li>
+          </div>
+
+          <li>
+            <label for="certPDF">
+              <h2>Certification PDF</h2>
+            </label>
+            <input type="file" name="certPDF" id="certPDF" accept=".pdf" placeholder="Certification PDF" />
+          </li>
+
+        </ul>
+        <button type="submit">Add to Cert</button>
+      </form>
+    </section>
+
+    <section class="addSkill content-section" id="addSkill">
+      <h2>Skill Details</h2>
+
+      <form class="inputBox">
+
+        <ul class="input-1">
+
+          <li>
+            <label for="skillName">
+              <h2>Skill Name</h2>
+            </label>
+
+            <input type="text" name="skillName" id="skillName" placeholder="Enter skill name" required />
+          </li>
+
+          <li>
+            <label for="skillImg">
+              <h2>Skill Icon</h2>
+            </label>
+
+            <input type="url" name="skillImg" id="skillImg" placeholder="Enter skill url" required />
+
+            <img class="skill-preview" id="skillPreview" alt="Skill preview" />
+          </li>
+
+        </ul>
+
+        <button type="submit">
+          Add Skill
+        </button>
+
+      </form>
+    </section>
+
+    <section class="projects" id="projects">
+      <h2 style="color: white; display: flex; align-self: center; justify-self: center;">
+        Projects
+      </h2>
+    </section>
+  </main>
+
+  <div class="confirmBox hide">
+    <h2>Are you sure you want to delete this project ?</h2>
+    <div class="box-2">
+      <p>Type "confirm" to delete.</p>
+      <input class="confirm" type="text" placeholder='Enter "confirm" and click delete'>
+    </div>
+    <div class="buttonBox" style="display: flex; justify-content: flex-end; gap: 5px;">
+      <button id="cancel">No</button>
+      <button id="deleteProj">Delete</button>
+    </div>
+  </div>
+
+  <div class="loaderBox hide">
+    <h2 style="text-align: center;">Please Wait...</h2>
+    <div class="loader"></div>
+  </div>
+
+  <script src="../../config/api.js"></script>
+  <script src="../scripts/shared/admin-auth.js"></script>
+  <script src="../scripts/pages/admin.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update Sections</title>
+    <link rel="stylesheet" href="../styles/base/admin.css" />
+    <link rel="stylesheet" href="../styles/base/admin-auth.css" />
+    <link rel="stylesheet" href="../styles/base/loader.css">
+</head>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .updateProj {
+        padding: 20px;
+        height: 100%;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        background-color: #0D1117;
+        /* rgb(169, 167, 167) */
+        color: white;
+    }
+
+
+    input,
+    textarea,
+    select {
+        padding: 10px;
+
+        /* Background & Typography */
+        background-color: #0d1117;
+        color: #e6edf3;
+        font-size: 14px;
+
+        /* Border & Shape */
+        border: 1.2px solid #30363d;
+        border-radius: 6px;
+
+        transition: border-color 0.2s;
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+        outline: none;
+        border-color: #2f81f7;
+        box-shadow: 0 0 0 1px rgb(47, 129, 247);
+    }
+
+   
+    .updateProj textarea {
+        height: 100%;
+        min-height: 180px;
+    }
+
+    .hide {
+        display: none;
+    }
+</style>
+
+<body>
+      <a class="admin-logout" href="#" onclick="sessionStorage.removeItem('adminAuth'); window.location.replace('./login.html'); return false;">Logout</a>
+
+    <section class="updateProj" id="updateProj">
+        <h2 style="text-align: center">Update Project Details</h2>
+        <form class="inputBox">
+            <ul class="input-1">
+                <li>
+                    <label for="title">
+                        <h2>Project Title</h2>
+                    </label>
+                    <input type="text" name="title" id="title" placeholder="Title" />
+                </li>
+                <li>
+                    <label for="projImg">
+                        <h2>Project Thumbnail</h2>
+                    </label>
+                    <img class="thumbnail" alt="Project thumbnail">
+                    <input type="file" name="projImg" id="projImg" accept="image/**" placeholder="Project Thumbnail" />
+                </li>
+            </ul>
+
+
+            <ul>
+                <li>
+                    <label for="desc">
+                        <h2>Project Description</h2>
+                    </label>
+                    <textarea name="desc" id="desc" placeholder="Description"></textarea>
+                </li>
+            </ul>
+
+            <ul>
+                <li>
+                    <label for="repoLink">
+                        <h2>GitHub Repo Link</h2>
+                    </label>
+                    <input type="url" name="repoLink" id="repoLink" placeholder="Enter GitHub Repo link" />
+                </li>
+            </ul>
+
+            <ul class="btnInfo">
+
+                <div style="
+                display: flex;
+                flex-direction: column;
+                width: fit-content;
+                gap: 5px;
+                align-items: center;
+              ">
+                    <label for="projType">
+                        <h4>Project Type</h3>
+                    </label>
+                    <select name="projType" id="projType">
+                        <option value="WEB">WEB</option>
+                        <option value="ANDROID">ANDROID</option>
+                        <option value="CLI">CLI</option>
+                        <option value="BACKEND">Backend</option>
+                        <option value="OTHER">Other</option>
+
+                    </select>
+                </div>
+
+                <li class="linkBox" style="flex: 0.5;">
+                    <label for="link">
+                        <h4>Demo Link</h4>
+                    </label>
+                    <input type="url" name="DemoLink" id="DemoLink" placeholder="Enter a live link" />
+                </li>
+
+                <li class="apkBox hide " style="flex: 0.5">
+                    <label for="apk">
+                        <h4>APK Link</h4>
+                    </label>
+                    <input type="url" name="apk" id="apk" placeholder="Enter the .apk link" />
+                </li>
+            </ul>
+
+            <!-- <button type="submit">Update Project</button> -->
+
+            <div style="display: flex; gap: 10px">
+                <button type="submit">Update Project</button>
+                <button type="button" onclick="window.history.back()">Cancel</button>
+            </div>
+        </form>
+
+
+        <div class="loaderBox hide">
+            <h2 style="text-align: center;">Please Wait Updating...</h2>
+            <div class="loader"></div>
+        </div>
+    </section>
+    
+    <script src="../../config/api.js"></script>
+    <script src="../scripts/shared/admin-auth.js"></script><script src="./admin-auth.js"></script>
+    <script src="../scripts/pages/update-project.js"></script>
+
+</body>
+
+</html>

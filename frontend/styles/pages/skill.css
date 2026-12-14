@@ -1,0 +1,554 @@
+:root {
+    --bg: #101010;
+    --card: #1b1b1b;
+    --card-hover: #222222;
+    --gold: #e4bd36;
+    --gold-light: #f5d76e;
+    --white: #ffffff;
+    --text: #eeeeee;
+    --muted: #999999;
+    --border: rgba(255, 255, 255, 0.09);
+    --danger: #e05252;
+}
+
+/* ================= GLOBAL ================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+
+    background:
+        radial-gradient(circle at 80% 10%, rgba(228, 189, 54, 0.09), transparent 35%),
+        radial-gradient(circle at 10% 80%, rgba(228, 189, 54, 0.04), transparent 35%),
+        var(--bg);
+
+    color: var(--text);
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+
+/* ================= SKILL SECTION ================= */
+
+.skill-section {
+    padding: 40px;
+    max-width: 1500px;
+    margin: auto;
+}
+
+
+/* ================= HEADER ================= */
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+}
+
+.section-header h2 {
+    font-size: 27px;
+    font-weight: 650;
+    color: var(--white);
+    letter-spacing: 0.4px;
+}
+
+.section-header h2::after {
+    content: "";
+    display: block;
+    width: 45px;
+    height: 3px;
+    background: var(--gold);
+    border-radius: 5px;
+    margin-top: 9px;
+}
+
+
+/* ================= ADD BUTTON ================= */
+
+.add-btn {
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    color: #111;
+    border: none;
+    padding: 12px 21px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 650;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 4px 15px rgba(228, 189, 54, 0.12);
+}
+
+.add-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 22px rgba(228, 189, 54, 0.25);
+}
+
+
+/* ================= LOADER ================= */
+
+#skillLoader {
+    color: var(--gold);
+    font-size: 14px;
+    padding: 20px 0;
+    letter-spacing: 0.5px;
+}
+
+
+/* ================= SKILL GRID ================= */
+
+.skill-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 22px;
+}
+
+
+/* ================= SKILL CARD ================= */
+
+.skill-card {
+    position: relative;
+    overflow: hidden;
+
+    background: linear-gradient(145deg, #202020, #181818);
+
+    border: 1px solid var(--border);
+    border-radius: 14px;
+
+    padding: 22px;
+
+    display: flex;
+    align-items: center;
+    gap: 17px;
+
+    min-height: 115px;
+
+    transition: all 0.3s ease;
+}
+
+/* Subtle gold light */
+
+.skill-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 3px;
+    height: 0;
+    background: var(--gold);
+    transition: 0.3s;
+}
+
+.skill-card:hover {
+    transform: translateY(-5px);
+    background: linear-gradient(145deg, #252525, #1c1c1c);
+    border-color: rgba(228, 189, 54, 0.55);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.skill-card:hover::before {
+    height: 100%;
+}
+
+
+/* ================= SKILL ICON ================= */
+
+.skill-card img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+
+    padding: 5px;
+
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 10px;
+
+    flex-shrink: 0;
+}
+
+
+/* ================= SKILL INFO ================= */
+
+.skill-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.skill-info h3 {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 12px;
+    overflow-wrap: anywhere;
+}
+
+
+/* ================= CARD ACTIONS ================= */
+
+.skill-actions {
+    display: flex;
+    gap: 9px;
+}
+
+.skill-actions button {
+    padding: 7px 13px;
+    border-radius: 6px;
+    border: 1px solid transparent;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+
+/* Edit */
+
+.edit-btn {
+    background: rgba(228, 189, 54, 0.12);
+    color: var(--gold);
+    border-color: rgba(228, 189, 54, 0.3) !important;
+}
+
+.edit-btn:hover {
+    background: var(--gold);
+    color: #111;
+}
+
+
+/* Delete */
+
+.delete-btn {
+    background: rgba(224, 82, 82, 0.1);
+    color: #ff7777;
+    border-color: rgba(224, 82, 82, 0.25) !important;
+}
+
+.delete-btn:hover {
+    background: var(--danger);
+    color: white;
+}
+
+
+/* ================= COMMON MODAL ================= */
+
+.modal,
+.modal-overlay {
+    display: none;
+
+    position: fixed;
+    inset: 0;
+
+    background: rgba(0, 0, 0, 0.78);
+    backdrop-filter: blur(7px);
+    -webkit-backdrop-filter: blur(7px);
+
+    justify-content: center;
+    align-items: center;
+
+    z-index: 1000;
+
+    padding: 20px;
+}
+
+
+/* ================= ADD / UPDATE MODAL ================= */
+
+.modal-content {
+    background: linear-gradient(145deg, #252525, #191919);
+
+    border: 1px solid rgba(228, 189, 54, 0.22);
+    border-radius: 16px;
+
+    padding: 32px;
+
+    width: 100%;
+    max-width: 430px;
+
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+
+    animation: modalAppear 0.25s ease;
+}
+
+.modal-content h2 {
+    color: var(--gold);
+    font-size: 23px;
+    margin-bottom: 25px;
+    font-weight: 650;
+}
+
+
+/* ================= INPUTS ================= */
+
+.modal-content label {
+    display: block;
+    margin: 17px 0 8px;
+
+    color: #dddddd;
+    font-size: 13px;
+    font-weight: 550;
+}
+
+.modal-content input,
+#confirmSkillName {
+    width: 100%;
+
+    padding: 12px 14px;
+
+    background: #111111;
+
+    border: 1px solid #414141;
+    border-radius: 8px;
+
+    color: white;
+    font-size: 14px;
+
+    outline: none;
+    transition: 0.25s;
+}
+
+.modal-content input:focus,
+#confirmSkillName:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(228, 189, 54, 0.09);
+}
+
+.modal-content input::placeholder,
+#confirmSkillName::placeholder {
+    color: #777;
+}
+
+
+/* ================= IMAGE PREVIEW ================= */
+
+.preview-container {
+    margin-top: 22px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    min-height: 65px;
+}
+
+.preview-container img {
+    width: 58px;
+    height: 58px;
+
+    padding: 7px;
+
+    object-fit: contain;
+
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(228, 189, 54, 0.3);
+    border-radius: 12px;
+}
+
+
+/* ================= MODAL ACTIONS ================= */
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+
+    margin-top: 27px;
+}
+
+.modal-actions button {
+    padding: 10px 18px;
+
+    border-radius: 7px;
+    border: none;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+
+/* Cancel */
+
+.modal-actions button:first-child {
+    background: #333;
+    color: #ddd;
+    border: 1px solid #484848;
+}
+
+.modal-actions button:first-child:hover {
+    background: #444;
+    color: white;
+}
+
+
+/* Save */
+
+#saveSkillBtn {
+    background: var(--gold);
+    color: #111;
+}
+
+#saveSkillBtn:hover {
+    background: var(--gold-light);
+    transform: translateY(-2px);
+}
+
+
+/* ================= DELETE MODAL ================= */
+
+#deleteModal .modal {
+    display: block;
+
+    position: relative;
+    inset: auto;
+
+    width: 100%;
+    max-width: 440px;
+
+    padding: 30px;
+
+    background: linear-gradient(145deg, #252525, #191919);
+
+    border: 1px solid rgba(224, 82, 82, 0.3);
+    border-radius: 15px;
+
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+
+    animation: modalAppear 0.25s ease;
+}
+
+#deleteModal .modal h2 {
+    color: #ff7777;
+    font-size: 22px;
+    margin-bottom: 18px;
+}
+
+#deleteModal .modal p {
+    color: #bbbbbb;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+#deleteModal .modal .warning {
+    color: var(--gold);
+    font-size: 13px;
+    margin-top: 20px;
+}
+
+#deleteModal .modal-actions {
+    margin-top: 25px;
+}
+
+
+/* Delete Cancel */
+
+.cancel-btn {
+    background: #333 !important;
+    color: white !important;
+    border: 1px solid #484848 !important;
+}
+
+
+/* Confirm Delete */
+
+.confirm-delete {
+    background: var(--danger);
+    color: white;
+}
+
+.confirm-delete:hover:not(:disabled) {
+    background: #c93636;
+    transform: translateY(-2px);
+}
+
+.confirm-delete:disabled,
+#saveSkillBtn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none;
+}
+
+
+/* ================= ANIMATION ================= */
+
+@keyframes modalAppear {
+
+    from {
+        opacity: 0;
+        transform: translateY(15px) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+
+}
+
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 768px) {
+
+    .skill-section {
+        padding: 25px 18px;
+    }
+
+    .section-header h2 {
+        font-size: 22px;
+    }
+
+    .skill-grid {
+        grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+        gap: 15px;
+    }
+
+}
+
+
+@media (max-width: 480px) {
+
+    .skill-section {
+        padding: 20px 14px;
+    }
+
+    .section-header {
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .section-header h2 {
+        font-size: 20px;
+    }
+
+    .add-btn {
+        padding: 10px 13px;
+        font-size: 12px;
+        white-space: nowrap;
+    }
+
+    .skill-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .modal-content {
+        padding: 23px;
+    }
+
+    #deleteModal .modal {
+        padding: 23px;
+    }
+
+}
