@@ -18,6 +18,7 @@ certForm.addEventListener("submit", async (e) => {
         alert("Value cannot be less than 1");
         return
     }
+    formData.append("certId", id.value)
     formData.append("certName", certName.value)
     formData.append("displayOrder", displayOrder.value)
 
@@ -25,7 +26,7 @@ certForm.addEventListener("submit", async (e) => {
         formData.append("certPdf", certPdf.files[0]);
     }
 
-    sendData(formData, id.value);
+    sendData(formData, certId);
 
 })
 
